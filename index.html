@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AuraWell - Curated premium health, tech, and lifestyle items. Experience the best at-home wellness solutions and smart home tech with worldwide shipping.">
+  <title>AuraWell | Curated At-Home Wellness & Smart Tech Shop</title>
+  
+  <!-- Favicon placeholder -->
+  <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. Announcement Bar -->
+  <div class="announcement-bar" id="site-announcement-bar">
+    <div class="announcement-slider">
+      <div class="announcement-item" id="announcement-1">✨ SPRING SALE: SAVE UP TO 40% OFF + FREE SHIPPING ON ORDERS OVER $50</div>
+      <div class="announcement-item" id="announcement-2" style="display: none;">🚚 SHIPS WORLDWIDE IN 5-10 BUSINESS DAYS WITH REAL-TIME TRACKING</div>
+      <div class="announcement-item" id="announcement-3" style="display: none;">🔒 100% SECURE CHECKOUT & 30-DAY MONEY-BACK GUARANTEE</div>
+    </div>
+  </div>
+
+  <!-- 2. Sticky Header & Navigation -->
+  <header class="site-header" id="main-header">
+    <div class="container header-wrapper">
+      <!-- Logo -->
+      <a href="index.html" class="logo" id="logo-link">
+        AuraWell<span class="logo-dot"></span>
+      </a>
+
+      <!-- Search Bar -->
+      <div class="header-search" id="product-search-bar">
+        <span class="search-icon">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </span>
+        <input type="text" class="search-input" id="search-input-field" placeholder="Search trending products..." aria-label="Search products">
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="header-actions" id="header-action-links">
+        <a href="#faq-section" class="action-btn" id="help-nav-link" title="FAQs & Help" aria-label="Help and FAQ">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </a>
+        
+        <button class="action-btn" id="cart-toggle" title="Open Shopping Cart" aria-label="Shopping Cart">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+          </svg>
+          <span class="cart-count-badge" id="header-cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    
+    <!-- 3. Hero Section (Split Screen Highlight) -->
+    <section class="hero" id="hero-banner-section">
+      <div class="container">
+        <div class="hero-wrapper">
+          <div class="hero-content">
+            <span class="hero-tag">Flagship Launch 2026</span>
+            <h1 class="hero-title">Experience the Next Gen of <span>At-Home Wellness</span></h1>
+            <p class="hero-description">
+              Dermatologist-recommended skin therapy. Re-energize your skin with the AuraShield Red Light Mask—engineered to accelerate cell repair, clear blemishes, and boost natural radiance.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="hero-cta-buy" onclick="openQuickView('red-light-mask')">Explore Flagship</button>
+              <a href="#catalog-section" class="btn btn-secondary" id="hero-cta-browse">Shop Curated Catalog</a>
+            </div>
+          </div>
+          <div class="hero-image-container" id="hero-banner-image">
+            <img src="assets/hero_banner.png" alt="Sleek Modern Home Wellness Sanctuary with AuraWell Devices">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Dynamic Collections & Filters -->
+    <section class="container" id="catalog-section" style="padding-top: 40px;">
+      <div class="section-title-wrapper">
+        <h2 class="section-title">Trending Curations</h2>
+        <div class="filter-tabs" id="catalog-category-tabs">
+          <button class="filter-tab active" data-category="All" id="tab-all">All Products</button>
+          <button class="filter-tab" data-category="Wellness" id="tab-wellness">At-Home Wellness</button>
+          <button class="filter-tab" data-category="Home" id="tab-home">Cozy Home Decor</button>
+          <button class="filter-tab" data-category="Tech" id="tab-tech">Smart Tech</button>
+          <button class="filter-tab" data-category="Pet" id="tab-pet">Pet Care</button>
+        </div>
+      </div>
+
+      <!-- 5. Product Grid (Populated dynamically) -->
+      <div class="product-grid" id="product-grid">
+        <!-- Rendered items go here via JS -->
+      </div>
+    </section>
+
+    <!-- 6. Trust Badges Section -->
+    <section class="trust-badges" id="trust-badges-container">
+      <div class="container trust-badges-wrapper">
+        <div class="badge-item" id="badge-shipping">
+          <div class="badge-icon">🚚</div>
+          <h3 class="badge-title">Worldwide Shipping</h3>
+          <p class="badge-desc">Fast standard shipping with complete end-to-end route tracking.</p>
+        </div>
+        <div class="badge-item" id="badge-guarantee">
+          <div class="badge-icon">🛡️</div>
+          <h3 class="badge-title">30-Day Guarantee</h3>
+          <p class="badge-desc">Not satisfied? Return your item within 30 days for a full refund.</p>
+        </div>
+        <div class="badge-item" id="badge-support">
+          <div class="badge-icon">💬</div>
+          <h3 class="badge-title">24/7 Dedicated Support</h3>
+          <p class="badge-desc">Need assistance? Reach out anytime via our friendly support portal.</p>
+        </div>
+        <div class="badge-item" id="badge-payments">
+          <div class="badge-icon">🔒</div>
+          <h3 class="badge-title">SSL Secure Payments</h3>
+          <p class="badge-desc">Your credentials are encrypted and processed securely by Stripe.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Customer Reviews Section -->
+    <section class="container reviews-section" id="customer-reviews-section">
+      <h2 class="section-title text-center" style="margin-bottom: 50px;">What Our Customers Say</h2>
+      <div class="reviews-grid">
+        <!-- Review 1 -->
+        <article class="review-card" id="review-1">
+          <div class="review-card-header">
+            <div class="rating-stars">★★★★★</div>
+            <span class="verified-badge">✓ Verified Buyer</span>
+          </div>
+          <p class="review-text">
+            "The AuraShield Red Light Mask is amazing. Within two weeks of using it every night, my skin tone has evened out, and my persistent dark circles are visibly fading. Best investment I've made this year!"
+          </p>
+          <div class="review-author" style="margin-top: 24px;">
+            <div class="review-avatar">EA</div>
+            <div>
+              <h4 class="review-name">Emily A.</h4>
+              <p style="font-size: 0.8rem; color: hsl(var(--color-text-muted));">New York, NY</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Review 2 -->
+        <article class="review-card" id="review-2">
+          <div class="review-card-header">
+            <div class="rating-stars">★★★★★</div>
+            <span class="verified-badge">✓ Verified Buyer</span>
+          </div>
+          <p class="review-text">
+            "I was skeptical about the PyroMist Flame Diffuser, but it's gorgeous. The flame steam effect is so realistic, and my room smells incredible. Extremely quiet and has auto-turnoff which is great for bedtime."
+          </p>
+          <div class="review-author" style="margin-top: 24px;">
+            <div class="review-avatar">ML</div>
+            <div>
+              <h4 class="review-name">Marcus L.</h4>
+              <p style="font-size: 0.8rem; color: hsl(var(--color-text-muted));">Austin, TX</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Review 3 -->
+        <article class="review-card" id="review-3">
+          <div class="review-card-header">
+            <div class="rating-stars">★★★★★</div>
+            <span class="verified-badge">✓ Verified Buyer</span>
+          </div>
+          <p class="review-text">
+            "The MagCharge 3-in-1 is a lifesaver for business travel. Instead of carrying three cables, I just take this. It folds super small and magnetically charges everything. Fast shipping to the UK too."
+          </p>
+          <div class="review-author" style="margin-top: 24px;">
+            <div class="review-avatar">SB</div>
+            <div>
+              <h4 class="review-name">Sarah B.</h4>
+              <p style="font-size: 0.8rem; color: hsl(var(--color-text-muted));">London, UK</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. FAQ Section (Accordion Components) -->
+    <section class="container faq-section" id="faq-section">
+      <h2 class="faq-title">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        
+        <div class="faq-item" id="faq-shipping">
+          <button class="faq-question" id="faq-q-shipping" aria-expanded="false">
+            How long does international shipping take?
+            <span class="faq-toggle-icon">▼</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Standard shipping takes between 5 to 10 business days depending on location. Every order comes with tracking info sent via email within 24-48 hours.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq-returns">
+          <button class="faq-question" id="faq-q-returns" aria-expanded="false">
+            What is your return and refund policy?
+            <span class="faq-toggle-icon">▼</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              We offer a 30-day money-back guarantee. If you are not completely satisfied with your purchase, simply contact our customer support team to receive a return authorization and address instructions.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq-tracking">
+          <button class="faq-question" id="faq-q-tracking" aria-expanded="false">
+            Can I track my dropshipping package?
+            <span class="faq-toggle-icon">▼</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Yes, once your order is processed and shipped, a unique carrier tracking number (DHL, FedEx, or USPS) will be emailed to you immediately. You can track your items on our website or carrier portals directly.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq-payment">
+          <button class="faq-question" id="faq-q-payment" aria-expanded="false">
+            Which payment methods are accepted?
+            <span class="faq-toggle-icon">▼</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              We accept all major credit and debit cards (Visa, Mastercard, American Express, Discover), Apple Pay, Google Pay, and PayPal for a secure checkout experience.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 9. Footer Section -->
+  <footer class="site-footer" id="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1 -->
+        <div class="footer-col" id="footer-about">
+          <h4 class="logo" style="color: hsl(var(--color-text-light)); margin-bottom: 20px;">
+            AuraWell<span class="logo-dot"></span>
+          </h4>
+          <p class="footer-desc">Curating state-of-the-art health, tech, and lifestyle dropshipping products designed to make your everyday routine beautiful.</p>
+        </div>
+        
+        <!-- Col 2 -->
+        <div class="footer-col" id="footer-menu-1">
+          <h3 class="footer-col-title">Shop Curated</h3>
+          <ul class="footer-links">
+            <li><a href="#catalog-section" class="footer-link">Wellness Tech</a></li>
+            <li><a href="#catalog-section" class="footer-link">Aromatic Diffusers</a></li>
+            <li><a href="#catalog-section" class="footer-link">Smart Tech</a></li>
+            <li><a href="#catalog-section" class="footer-link">Pet Care Items</a></li>
+          </ul>
+        </div>
+        
+        <!-- Col 3 -->
+        <div class="footer-col" id="footer-menu-2">
+          <h3 class="footer-col-title">Help & Trust</h3>
+          <ul class="footer-links">
+            <li><a href="#faq-section" class="footer-link">FAQ & Help Center</a></li>
+            <li><a href="#" class="footer-link">Track Your Order</a></li>
+            <li><a href="#" class="footer-link">Shipping Policy</a></li>
+            <li><a href="#" class="footer-link">Terms & Privacy</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4 -->
+        <div class="footer-col" id="footer-newsletter">
+          <h3 class="footer-col-title">Get 15% Off Your First Order</h3>
+          <p class="footer-desc" style="max-width: 100%;">Subscribe to get VIP coupons, early product drops, and weekly wellness tips.</p>
+          <form class="newsletter-form" id="newsletter-form-container">
+            <input type="email" class="newsletter-input" placeholder="Enter your email address" required aria-label="Email address for newsletter">
+            <button type="submit" class="newsletter-btn" id="newsletter-submit-btn" aria-label="Subscribe">➔</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 AuraWell Dropship Brand Store. All rights reserved.</p>
+        <div class="footer-payment-icons">
+          <!-- Text symbols or simple SVGs to represent card networks -->
+          <span title="Visa" style="margin-right: 8px;">💳</span>
+          <span title="Mastercard" style="margin-right: 8px;">🪙</span>
+          <span title="PayPal" style="margin-right: 8px;">🅿️</span>
+          <span title="Apple Pay" style="margin-right: 8px;">🍏</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 10. Sliding Cart Drawer Backdrop Overlay -->
+  <div class="cart-backdrop" id="cart-backdrop">
+    <div class="cart-drawer" id="shopping-cart-drawer">
+      
+      <div class="cart-header">
+        <h3 class="cart-title">
+          <span>🛒</span> Shopping Bag
+        </h3>
+        <button class="cart-close-btn" id="cart-close" aria-label="Close Cart">✕</button>
+      </div>
+
+      <!-- Shipping Goal Progress -->
+      <div class="cart-shipping-bar" id="cart-shipping-indicator">
+        <p class="shipping-text" id="shipping-text">Add <span>$50.00</span> more to unlock <strong>FREE SHIPPING</strong>.</p>
+        <div class="shipping-progress-bg">
+          <div class="shipping-progress-fill" id="shipping-progress"></div>
+        </div>
+      </div>
+
+      <!-- Cart Item List Wrapper -->
+      <div class="cart-items-wrapper" id="cart-items">
+        <!-- Rendered items inside via JS -->
+      </div>
+
+      <!-- Cart Summary Footer -->
+      <div class="cart-footer">
+        <div class="cart-summary-row">
+          <span>Estimated Subtotal</span>
+          <span id="cart-subtotal" style="font-weight: 600;">$0.00</span>
+        </div>
+        <div class="cart-summary-row total">
+          <span>Total</span>
+          <span id="cart-total-footer">$0.00</span>
+        </div>
+        <button class="btn btn-primary" id="checkout-btn" style="width: 100%; border-radius: var(--radius-sm); height: 48px;" disabled>
+          Secure Checkout
+        </button>
+        <p class="cart-footer-notes">Taxes and discounts calculated during checkout.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 11. Interactive Quick View Modal Backdrop -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-container" id="product-quickview-modal">
+      <button class="modal-close-btn" id="modal-close" aria-label="Close details">✕</button>
+      <div id="quickview-content" style="display: flex; width: 100%;">
+        <!-- Filled dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
